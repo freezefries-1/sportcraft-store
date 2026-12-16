@@ -379,7 +379,8 @@
 
   // ---------- front page ----------
   function renderHome() {
-    const popular = RESTRINGS.filter(r => r.tags.some(t => /^popular$/i.test(t))).slice(0, 8);
+    const popular = RESTRINGS.filter(r => r.tags.some(t => /^popular$/i.test(t))).slice(0, 8)
+      .sort((a, b) => a.name.localeCompare(b.name));
     const picks = featuredOrder(PRODUCTS.filter(p => !productSoldOut(p))).slice(0, 4);
     const fee = (name, note, price) => `<div class="pl-row static"><span class="pl-name">${esc(name)}${note ? `<small>${esc(note)}</small>` : ""}</span><span class="pl-price">${esc(price)}</span></div>`;
     view.innerHTML = `
