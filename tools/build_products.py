@@ -21,7 +21,13 @@ OUT = ROOT / "data" / "products.js"
 REMOVED = {"mariah-scarey-drives-cotton-t-shirt"}
 
 # Brands that were wrong in the Shopify export.
-BRANDS = {"yonex-rexis-feel-1-25mm": "Yonex"}
+BRANDS = {
+    "yonex-rexis-feel-1-25mm": "Yonex",
+    "pre-loved-sypik-triton-ultimate-pro-5-pickleball-paddle": "Sypik",
+    "pre-loved-franklin-c45-carbon-fiber-hybrid-14mm-pickleball-paddle": "Franklin",
+    "pre-loved-pikkl-vantagepro-14mm-pickleball-paddle": "PIKKL",
+    "pre-loved-pikkl-hurricane-pro-16mm-pickleball-paddle": "PIKKL",
+}
 
 ALLOWED = {"p", "br", "strong", "b", "em", "i", "ul", "ol", "li", "h2", "h3", "h4"}
 SKIP_CONTENT = {"script", "style", "iframe"}

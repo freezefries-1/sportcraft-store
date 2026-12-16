@@ -203,7 +203,7 @@ window.PRODUCTS = [
  {
   "handle": "pre-loved-sypik-triton-ultimate-pro-5-pickleball-paddle",
   "title": "Sypik Triton Ultimate Pro 5 Pickleball Paddle",
-  "vendor": "SportCraft",
+  "vendor": "Sypik",
   "type": "Pickleball Paddles",
   "preloved": true,
   "options": [],
@@ -1020,7 +1020,7 @@ window.PRODUCTS = [
  {
   "handle": "pre-loved-franklin-c45-carbon-fiber-hybrid-14mm-pickleball-paddle",
   "title": "Franklin C45° Carbon Fiber Hybrid 14mm Pickleball Paddle",
-  "vendor": "SportCraft",
+  "vendor": "Franklin",
   "type": "Pickleball Paddles",
   "preloved": true,
   "options": [],
@@ -1041,7 +1041,7 @@ window.PRODUCTS = [
  {
   "handle": "pre-loved-pikkl-vantagepro-14mm-pickleball-paddle",
   "title": "PIKKL VantagePro 14mm Pickleball Paddle",
-  "vendor": "SportCraft",
+  "vendor": "PIKKL",
   "type": "Pickleball Paddles",
   "preloved": true,
   "options": [],
@@ -1061,7 +1061,7 @@ window.PRODUCTS = [
  {
   "handle": "pre-loved-pikkl-hurricane-pro-16mm-pickleball-paddle",
   "title": "PIKKL Hurricane Pro 16mm Pickleball Paddle",
-  "vendor": "SportCraft",
+  "vendor": "PIKKL",
   "type": "Pickleball Paddles",
   "preloved": true,
   "options": [],
