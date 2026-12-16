@@ -554,7 +554,7 @@
     else if (parts[0] === "shop") { onCatalogue = true; renderCatalogue(); }
     else renderHome();
     document.querySelectorAll("[data-nav]").forEach(a =>
-      a.classList.toggle("active", a.dataset.nav === (parts[0] === "p" ? "shop" : parts[0])));
+      a.classList.toggle("active", a.dataset.nav === (parts[0] === "p" ? "shop" : ["stringing", "prices", "shop"].includes(parts[0]) ? parts[0] : "home")));
   }
   // Redraw after sheet data arrives, without moving the visitor up the page.
   function refresh() {

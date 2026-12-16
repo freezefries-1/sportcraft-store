@@ -33,6 +33,7 @@ main { flex: 1; padding-bottom: 56px; }
 .site-header { background: var(--green); color: #fff; position: sticky; top: 0; z-index: 10; }
 .bar { display: flex; align-items: center; gap: 16px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; text-decoration: none; letter-spacing: .09em; text-transform: uppercase; }
+.brand, .brand img { flex: none; }
 .brand img { height: 30px; width: auto; }
 nav { display: flex; gap: 4px; margin-left: auto; }
 nav a { text-decoration: none; padding: 7px 12px; border-radius: 999px; font-weight: 600; font-size: .95rem; opacity: .85; white-space: nowrap; }
@@ -68,7 +69,7 @@ nav a.active { background: rgba(255,255,255,.14); opacity: 1; }
 .steps strong, .steps span { display: block; }
 .steps span { margin-top: 4px; color: var(--muted); font-size: .92rem; }
 .shop-title { margin: 26px 0 4px; }
-.shop-intro { margin: 0; color: var(--muted); }
+.shop-intro { margin: 0 0 28px; color: var(--muted); }
 
 /* Hero */
 .hero {
@@ -208,10 +209,17 @@ a.pl-row:hover { background: rgba(6,55,11,.05); }
   .brand { font-size: .9rem; gap: 8px; }
   .brand img { height: 26px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .hero-actions .btn { padding-left: 10px; padding-right: 10px; white-space: nowrap; }
   .hero-actions .btn:first-child { grid-column: 1 / -1; }
   #brand-name { display: none; }
-  .brand img { height: 30px; }
-  nav a { padding: 7px 10px; font-size: .9rem; }
+  .bar { gap: 8px; }
+  nav { gap: 2px; }
+  nav a { padding: 7px 7px; font-size: .86rem; }
+}
+@media (max-width: 350px) {
+  .brand img { height: 22px; }
+  nav { gap: 0; }
+  nav a { padding: 7px 5px; font-size: .8rem; }
 }
