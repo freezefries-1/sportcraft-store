@@ -174,6 +174,8 @@ a.pl-row:hover { background: rgba(6,55,11,.05); }
 .pl-name small { display: block; font-weight: 400; color: var(--muted); font-size: .82rem; }
 .pl-name em { font-style: normal; font-weight: 500; color: var(--muted); }
 .pl-price { font-weight: 800; white-space: nowrap; }
+.tag { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 99px; font-size: .7rem; font-weight: 700; white-space: nowrap; vertical-align: 1px; background: rgba(6,55,11,.09); color: var(--green); }
+.tag-pop { background: var(--ball); }
 .form-page > p a { color: var(--green); font-weight: 600; }
 
 /* Footer */

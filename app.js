@@ -285,8 +285,8 @@
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   function setStringing(data) {
     SP = data || { groups: [], extras: [], bringYourOwn: 0, delivery: 0 };
-    RESTRINGS = SP.groups.flatMap(g => g.items.map(([name, gauges, price, handle, note]) =>
-      ({ id: slug(name), name, gauges: gauges || [], price, handle: handle || "", note: note || "", group: g.name })));
+    RESTRINGS = SP.groups.flatMap(g => g.items.map(([name, gauges, price, handle, note, tags]) =>
+      ({ id: slug(name), name, gauges: gauges || [], price, handle: handle || "", note: note || "", tags: tags || [], group: g.name })));
   }
   setStringing(window.STRINGING);
   const restringFor = handle => RESTRINGS.find(r => r.handle === handle);
@@ -300,7 +300,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const rows = parseCsv(await res.text());
       const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
-      const [ct, cs, ci, cg, cp, cn, ch] = ["type", "section", "item", "gauges", "price", "note", "shop id"].map(n => head.indexOf(n));
+      const [ct, cs, ci, cg, cp, cn, ch, ctags] = ["type", "section", "item", "gauges", "price", "note", "shop id", "tags"].map(n => head.indexOf(n));
       if (ci < 0 || cp < 0) throw new Error("the sheet needs Item and Price columns");
       const cell = (r, i) => (i >= 0 ? (r[i] || "").trim() : "");
       const num = s => { const n = parseFloat(s.replace(/[^0-9.]/g, "")); return isNaN(n) ? null : n; };
@@ -321,7 +321,7 @@
           const n = num(price);
           if (n == null) return;
           const gauges = cell(r, cg).split(",").map(s => s.trim()).filter(Boolean);
-          bucket(data.groups, cell(r, cs) || "Strings").items.push([item, gauges, n, cell(r, ch), cell(r, cn)]);
+          bucket(data.groups, cell(r, cs) || "Strings").items.push([item, gauges, n, cell(r, ch), cell(r, cn), cell(r, ctags).split(",").map(s => s.trim()).filter(Boolean)]);
         }
       });
       if (!data.groups.length) throw new Error("no string rows found");
@@ -339,8 +339,8 @@
       <section class="pl-group" data-group>
         <h3>${esc(g.name)}</h3>
         ${groupItems(g).map(r => `
-          <a class="pl-row" href="#/stringing?string=${encodeURIComponent(r.id)}" data-text="${esc((r.name + " " + g.name).toLowerCase())}">
-            <span class="pl-name">${esc(r.name)}${r.note ? ` <em>${esc(r.note)}</em>` : ""}${r.gauges.length ? `<small>${esc(r.gauges.join(", "))}</small>` : ""}</span>
+          <a class="pl-row" href="#/stringing?string=${encodeURIComponent(r.id)}" data-text="${esc([r.name, g.name, ...r.tags].join(" ").toLowerCase())}">
+            <span class="pl-name">${esc(r.name)}${r.note ? ` <em>${esc(r.note)}</em>` : ""}${r.tags.map(t => ` <span class="tag ${/^popular$/i.test(t) ? "tag-pop" : ""}">${esc(t)}</span>`).join("")}${r.gauges.length ? `<small>${esc(r.gauges.join(", "))}</small>` : ""}</span>
             <span class="pl-price">${esc(money(r.price))}</span>
           </a>`).join("")}
       </section>`).join("");
@@ -385,7 +385,7 @@
   // ---------- stringing booking form ----------
   function renderStringing(params) {
     const pre = (restringFor(params.get("string")) || RESTRINGS.find(r => r.id === params.get("string")) || {}).id || "";
-    const label = r => `${r.name}${r.note ? ` (${r.note})` : ""} — ${money(r.price)}`;
+    const label = r => `${r.name}${r.note ? ` (${r.note})` : ""} — ${money(r.price)}${r.tags.length ? ` · ${r.tags.join(", ")}` : ""}`;
     const stringOptions = sel => SP.groups.map(g => `<optgroup label="${esc(g.name)}">${
       groupItems(g).map(r => `<option value="${esc(r.id)}" ${r.id === sel ? "selected" : ""}>${esc(label(r))}</option>`).join("")}</optgroup>`).join("");
 
