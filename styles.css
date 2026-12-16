@@ -57,6 +57,7 @@ nav a.active { background: rgba(255,255,255,.14); opacity: 1; }
 .btn-line:hover { background: rgba(255,255,255,.1); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .home-sec { margin-top: 34px; }
+.home-sec:last-child { margin-bottom: 48px; }
 .home-sec h2 { font-size: 1.25rem; color: var(--green); margin: 0 0 12px; }
 .home-sec .pl-group { margin-top: 0; }
 .sec-note { margin: -6px 0 12px; color: var(--muted); }
