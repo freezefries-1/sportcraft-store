@@ -224,7 +224,7 @@ window.PRODUCTS = [
  {
   "handle": "yonex-rexis-feel-1-25mm",
   "title": "Yonex Rexis Feel 1.25mm / 1.30mm",
-  "vendor": "SportCraft",
+  "vendor": "Yonex",
   "type": "Tennis Strings",
   "preloved": false,
   "options": [

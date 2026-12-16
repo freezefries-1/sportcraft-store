@@ -20,6 +20,9 @@ OUT = ROOT / "data" / "products.js"
 # Products taken off the site. Add a handle here to remove one.
 REMOVED = {"mariah-scarey-drives-cotton-t-shirt"}
 
+# Brands that were wrong in the Shopify export.
+BRANDS = {"yonex-rexis-feel-1-25mm": "Yonex"}
+
 ALLOWED = {"p", "br", "strong", "b", "em", "i", "ul", "ol", "li", "h2", "h3", "h4"}
 SKIP_CONTENT = {"script", "style", "iframe"}
 
@@ -118,7 +121,7 @@ def main():
         products.append({
             "handle": handle,
             "title": re.sub(r"^\[pre-loved\]\s*", "", title, flags=re.I),
-            "vendor": head["Vendor"].strip(),
+            "vendor": BRANDS.get(handle, head["Vendor"].strip()),
             "type": head["Type"].strip() or "Other",
             "preloved": preloved,
             "options": names,
