@@ -56,6 +56,18 @@ nav a.active { background: rgba(255,255,255,.14); opacity: 1; }
 .btn-line { color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
 .btn-line:hover { background: rgba(255,255,255,.1); }
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.home-sec { margin-top: 34px; }
+.home-sec h2 { font-size: 1.25rem; color: var(--green); margin: 0 0 12px; }
+.home-sec .pl-group { margin-top: 0; }
+.sec-note { margin: -6px 0 12px; color: var(--muted); }
+.more { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--green); }
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 10px; border-radius: 50%; background: var(--ball); color: var(--green); font-weight: 800; }
+.steps strong, .steps span { display: block; }
+.steps span { margin-top: 4px; color: var(--muted); font-size: .92rem; }
+.shop-title { margin: 26px 0 4px; }
+.shop-intro { margin: 0; color: var(--muted); }
 
 /* Hero */
 .hero {
@@ -185,6 +197,7 @@ a.pl-row:hover { background: rgba(6,55,11,.05); }
 .site-footer strong { color: var(--ink); }
 
 @media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 10px; }
   .product { grid-template-columns: 1fr; gap: 20px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .card-body { padding: 10px 11px 12px; }
@@ -195,6 +208,8 @@ a.pl-row:hover { background: rgba(6,55,11,.05); }
   .brand img { height: 26px; }
 }
 @media (max-width: 480px) {
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .hero-actions .btn:first-child { grid-column: 1 / -1; }
   #brand-name { display: none; }
   .brand img { height: 30px; }
   nav a { padding: 7px 10px; font-size: .9rem; }

@@ -76,7 +76,7 @@
       }));
       STOCK.loaded = true;
       // Redraw with stock info, but never wipe a half-filled stringing form.
-      if (!location.hash.startsWith("#/stringing")) route();
+      if (!location.hash.startsWith("#/stringing")) refresh();
     } catch (e) {
       console.warn("Stock sheet could not be loaded:", e);
     }
@@ -102,17 +102,19 @@
     return [["All", PRODUCTS.length], ...names.map(n => [n, counts[n]])];
   }
 
+  // Featured numbers from the stock sheet first, then tennis strings, pickleball paddles, everything else.
+  function featuredOrder(list) {
+    const rank = p => (p.featured == null ? Infinity : p.featured);
+    const group = p => { const i = ["Tennis Strings", "Pickleball Paddles"].indexOf(p.type); return i < 0 ? 9 : i; };
+    return [...list].sort((a, b) => (rank(a) === rank(b) ? group(a) - group(b) : rank(a) - rank(b)));
+  }
+
   function filtered() {
     const q = state.q.trim().toLowerCase();
     let list = PRODUCTS.filter(p =>
       (state.cat === "All" || p.type === state.cat) &&
       (!q || `${p.title} ${p.vendor} ${p.type}`.toLowerCase().includes(q)));
-    if (state.sort === "featured") {
-      const rank = p => (p.featured == null ? Infinity : p.featured);
-      // After the featured ones: tennis strings, then pickleball paddles, then everything else.
-      const group = p => { const i = ["Tennis Strings", "Pickleball Paddles"].indexOf(p.type); return i < 0 ? 9 : i; };
-      list = [...list].sort((a, b) => (rank(a) === rank(b) ? group(a) - group(b) : rank(a) - rank(b)));
-    }
+    if (state.sort === "featured") list = featuredOrder(list);
     if (state.sort === "low") list = [...list].sort((a, b) => minPrice(a) - minPrice(b));
     if (state.sort === "high") list = [...list].sort((a, b) => (minPrice(b) === Infinity ? -1 : minPrice(b)) - (minPrice(a) === Infinity ? -1 : minPrice(a)));
     if (state.sort === "az") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
@@ -155,17 +157,8 @@
 
   function renderCatalogue() {
     view.innerHTML = `
-      <section class="hero">
-        <div>
-          ${CFG.slogan ? `<div class="eyebrow">${esc(CFG.slogan)}</div>` : ""}
-          <h1>${esc(CFG.tagline)}</h1>
-          <p>Browse what's in stock, then message us on WhatsApp to order or to book a restring.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-ball" href="#/stringing">Book a stringing</a>
-          <a class="btn btn-line" href="#/prices">Restringing prices</a>
-        </div>
-      </section>
+      <h1 class="shop-title">Shop</h1>
+      <p class="shop-intro">Browse what's in stock, then message us on WhatsApp to order.</p>
       <div class="filters">
         <input class="search" id="q" type="search" placeholder="Search strings, paddles, brands…" value="${esc(state.q)}" aria-label="Search products">
         <select id="sort" aria-label="Sort products">
@@ -197,7 +190,7 @@
   function renderProduct(handle) {
     const p = PRODUCTS.find(x => x.handle === handle);
     if (!p) {
-      view.innerHTML = `<a class="back" href="#/">← Back to shop</a><p class="empty">We couldn't find that item.</p>`;
+      view.innerHTML = `<a class="back" href="#/shop">← Back to shop</a><p class="empty">We couldn't find that item.</p>`;
       return;
     }
     const first = p.variants.find(v => v.price > 0 && !soldOut(v)) || p.variants.find(v => v.price > 0) || p.variants[0] || { o: [], price: 0, img: "" };
@@ -234,7 +227,7 @@
             `<button class="chip ${val === sel[i] ? "on" : ""} ${available(i, val) ? "" : "na"}" data-opt="${i}" data-val="${esc(val)}">${esc(val)}</button>`).join("")}</div>
         </div>`).join("");
       view.innerHTML = `
-        <a class="back" href="#/">← Back to shop</a>
+        <a class="back" href="#/shop">← Back to shop</a>
         <article class="product">
           <div>
             <div class="gallery-main">
@@ -327,11 +320,13 @@
       if (!data.groups.length) throw new Error("no string rows found");
       setStringing(data);
       const page = location.hash.replace(/^#\/?/, "").split("?")[0];
-      if (page === "prices" || page.startsWith("p/") || (page === "stringing" && !formTouched)) route();
+      if (page === "" || page === "prices" || page.startsWith("p/") || (page === "stringing" && !formTouched)) refresh();
     } catch (e) {
       console.warn("Stringing price sheet could not be loaded:", e);
     }
   }
+
+  const tagHtml = tags => tags.map(t => ` <span class="tag ${/^popular$/i.test(t) ? "tag-pop" : ""}">${esc(t)}</span>`).join("");
 
   // ---------- price list page ----------
   function renderPrices() {
@@ -340,7 +335,7 @@
         <h3>${esc(g.name)}</h3>
         ${groupItems(g).map(r => `
           <a class="pl-row" href="#/stringing?string=${encodeURIComponent(r.id)}" data-text="${esc([r.name, g.name, ...r.tags].join(" ").toLowerCase())}">
-            <span class="pl-name">${esc(r.name)}${r.note ? ` <em>${esc(r.note)}</em>` : ""}${r.tags.map(t => ` <span class="tag ${/^popular$/i.test(t) ? "tag-pop" : ""}">${esc(t)}</span>`).join("")}${r.gauges.length ? `<small>${esc(r.gauges.join(", "))}</small>` : ""}</span>
+            <span class="pl-name">${esc(r.name)}${r.note ? ` <em>${esc(r.note)}</em>` : ""}${tagHtml(r.tags)}${r.gauges.length ? `<small>${esc(r.gauges.join(", "))}</small>` : ""}</span>
             <span class="pl-price">${esc(money(r.price))}</span>
           </a>`).join("")}
       </section>`).join("");
@@ -379,6 +374,58 @@
       });
       document.getElementById("pl-empty").hidden = shown > 0;
     });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- front page ----------
+  function renderHome() {
+    const popular = RESTRINGS.filter(r => r.tags.some(t => /^popular$/i.test(t))).slice(0, 8);
+    const picks = featuredOrder(PRODUCTS.filter(p => !productSoldOut(p))).slice(0, 4);
+    const fee = (name, note, price) => `<div class="pl-row static"><span class="pl-name">${esc(name)}${note ? `<small>${esc(note)}</small>` : ""}</span><span class="pl-price">${esc(price)}</span></div>`;
+    view.innerHTML = `
+      <section class="hero">
+        <div>
+          ${CFG.slogan ? `<div class="eyebrow">${esc(CFG.slogan)}</div>` : ""}
+          <h1>Tennis racket stringing</h1>
+          <p>Pick your string and tension, send your order on WhatsApp, and we'll confirm the rest.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ball" href="#/stringing">Book a stringing</a>
+          <a class="btn btn-line" href="#/prices">See prices</a>
+          <a class="btn btn-line" href="#/shop">Shop</a>
+        </div>
+      </section>
+      <section class="home-sec">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Choose your string</strong><span>Tell us the string and tension, or ask us to recommend one.</span></li>
+          <li><strong>Send it on WhatsApp</strong><span>The form writes your order out for you. We reply to confirm.</span></li>
+          <li><strong>Hand over your racket</strong><span>Drop it off, or add pick-up and drop-off delivery.</span></li>
+        </ol>
+      </section>
+      ${popular.length ? `<section class="home-sec">
+        <h2>Popular strings</h2>
+        <p class="sec-note">Prices include the string and labour. Tap one to book it.</p>
+        <div class="pl-group">${popular.map(r => `
+          <a class="pl-row" href="#/stringing?string=${encodeURIComponent(r.id)}">
+            <span class="pl-name">${esc(r.name)}${tagHtml(r.tags.filter(t => !/^popular$/i.test(t)))}${r.gauges.length ? `<small>${esc(r.gauges.join(", "))}</small>` : ""}</span>
+            <span class="pl-price">${esc(money(r.price))}</span>
+          </a>`).join("")}</div>
+        <a class="more" href="#/prices">See all ${RESTRINGS.length} strings and prices →</a>
+      </section>` : ""}
+      <section class="home-sec">
+        <h2>Delivery and extras</h2>
+        <div class="pl-group">
+          ${fee("Delivery", "pick-up and drop-off", money(SP.delivery))}
+          ${SP.express ? fee(SP.express.name, SP.express.note, `${money(SP.express.price)} / racket`) : ""}
+          ${fee("Bring your own string", "labour only", money(SP.bringYourOwn))}
+        </div>
+      </section>
+      <section class="home-sec">
+        <h2>From the shop</h2>
+        <div class="grid home-grid">${picks.map(cardHtml).join("")}</div>
+        <a class="more" href="#/shop">See all ${PRODUCTS.length} products →</a>
+      </section>`;
     window.scrollTo(0, 0);
   }
 
@@ -503,9 +550,16 @@
     if (parts[0] === "p" && parts[1]) renderProduct(decodeURIComponent(parts[1]));
     else if (parts[0] === "stringing") renderStringing(new URLSearchParams(query));
     else if (parts[0] === "prices") renderPrices();
-    else { onCatalogue = true; renderCatalogue(); }
+    else if (parts[0] === "shop") { onCatalogue = true; renderCatalogue(); }
+    else renderHome();
     document.querySelectorAll("[data-nav]").forEach(a =>
-      a.classList.toggle("active", a.dataset.nav === (["stringing", "prices"].includes(parts[0]) ? parts[0] : "shop")));
+      a.classList.toggle("active", a.dataset.nav === (parts[0] === "p" ? "shop" : parts[0])));
+  }
+  // Redraw after sheet data arrives, without moving the visitor up the page.
+  function refresh() {
+    const y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
   }
 
   document.getElementById("brand-name").textContent = CFG.businessName;
