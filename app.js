@@ -326,7 +326,11 @@
     }
   }
 
-  const tagHtml = tags => tags.map(t => ` <span class="tag ${/^popular$/i.test(t) ? "tag-pop" : ""}">${esc(t)}</span>`).join("");
+  // Each known tag has its own colour (see .tag-* in styles.css); any other wording stays pale green.
+  const TAG_STYLES = [[/^popular/i, "pop"], [/^new/i, "new"], [/arm|comfort/i, "arm"], [/spin/i, "spin"], [/control/i, "control"], [/power/i, "power"],
+    [/beginner/i, "beginner"], [/value|budget/i, "value"], [/pick|favou?rite|recommend/i, "pick"], [/durab/i, "durable"]];
+  const tagClass = t => { const m = TAG_STYLES.find(([re]) => re.test(t)); return m ? ` tag-${m[1]}` : ""; };
+  const tagHtml = tags => tags.map(t => ` <span class="tag${tagClass(t)}">${esc(t)}</span>`).join("");
 
   // ---------- price list page ----------
   function renderPrices() {

@@ -190,6 +190,15 @@ a.pl-row:hover { background: rgba(6,55,11,.05); }
 .pl-price { font-weight: 800; white-space: nowrap; }
 .tag { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: 99px; font-size: .7rem; font-weight: 700; white-space: nowrap; vertical-align: 1px; background: rgba(6,55,11,.09); color: var(--green); }
 .tag-pop { background: var(--ball); }
+.tag-new { background: #06370b; color: #ffffff; }
+.tag-arm { background: #d3e8fb; color: #0b4a7d; }
+.tag-spin { background: #e6dcfa; color: #532a9a; }
+.tag-control { background: #cdeeea; color: #0a5750; }
+.tag-power { background: #fddccb; color: #93310a; }
+.tag-beginner { background: #fbd9e7; color: #8f1d52; }
+.tag-value { background: #e4e6ea; color: #3a4452; }
+.tag-pick { background: #fbe3a1; color: #664400; }
+.tag-durable { background: #e9dccf; color: #5e3c1c; }
 .form-page > p a { color: var(--green); font-weight: 600; }
 
 /* Footer */
