@@ -2,6 +2,7 @@
 window.PRODUCTS = [
  {
   "handle": "wilson-pro-overgrip-v2",
+  "isNew": true,
   "title": "Wilson Pro Overgrip V2",
   "vendor": "Wilson",
   "type": "Accessories",
