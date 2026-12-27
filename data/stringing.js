@@ -6,7 +6,7 @@ window.STRINGING = {
   delivery: 8,      // pick-up and drop-off
   groups: [
     { name: "Polyester — Solinco", items: [
-      ["Solinco Hyper-G", ["1.20mm", "1.15mm"], 28, "solinco-hyper-g"],
+      ["Solinco Hyper-G", ["1.25mm", "1.20mm", "1.15mm"], 28, "solinco-hyper-g"],
       ["Solinco Hyper-G Soft", ["1.20mm", "1.15mm"], 28],
       ["Solinco Tour Bite", ["1.20mm", "1.15mm"], 28, "solinco-tour-bite"],
       ["Solinco Tour Bite Soft", ["1.20mm", "1.15mm"], 28],
