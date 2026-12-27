@@ -16,6 +16,13 @@ window.SHOP_CONFIG = {
   // Leave empty to use the built-in list in data/stringing.js.
   stringingSheetUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUh1E53pmu_AyphlJfeaRos0FAt2A1gMOyMnIaPf3eB9UkSilqq0lCgUhD3OdOL_8ISvqzWEiwKiBR/pub?gid=651945328&single=true&output=csv",
 
+  // Places customers can drop off rackets for stringing (shown in the booking form).
+  dropOffLocations: [
+    "Yio Chu Kang (Bullion Park Condo)",
+    "River Valley (La Crystal Condo)",
+    "East (82 Figaro Street)",
+  ],
+
   // Show "Only N left" when the quantity is at or below this number. Set to 0 to never show numbers.
   lowStockThreshold: 3,
 };

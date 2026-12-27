@@ -436,6 +436,7 @@
 
   // ---------- stringing booking form ----------
   function renderStringing(params) {
+    const LOCS = CFG.dropOffLocations || [];
     const pre = (restringFor(params.get("string")) || RESTRINGS.find(r => r.id === params.get("string")) || {}).id || "";
     const label = r => `${r.name}${r.note ? ` (${r.note})` : ""} — ${money(r.price)}${r.tags.length ? ` · ${r.tags.join(", ")}` : ""}`;
     const stringOptions = sel => SP.groups.map(g => `<optgroup label="${esc(g.name)}">${
@@ -469,6 +470,7 @@
             <div class="field"><label for="f-crosses">Crosses <span class="hint">(if different)</span></label><input id="f-crosses" type="number" inputmode="decimal" min="30" max="70" step="0.5" placeholder="Same"></div>
           </div>
           <div class="field"><label for="f-qty">Number of rackets</label><input id="f-qty" type="number" inputmode="numeric" min="1" max="20" value="1" required></div>
+          ${LOCS.length ? `<div class="field" id="f-loc-wrap"><label for="f-loc">Drop-off location</label><select id="f-loc"><option value="">Choose a location…</option>${LOCS.map(l => `<option>${esc(l)}</option>`).join("")}</select></div>` : ""}
           <label class="check"><input type="checkbox" id="f-delivery"> Pick-up and drop-off delivery (+${esc(money(SP.delivery))})</label>
           ${SP.express ? `<label class="check"><input type="checkbox" id="f-express"> ${esc(SP.express.name)}${SP.express.note ? ` — ${esc(SP.express.note)}` : ""} (+${esc(money(SP.express.price))} per racket)</label>` : ""}
           <div class="field"><label for="f-notes">Notes <span class="hint">(optional)</span></label><textarea id="f-notes" placeholder="String colour, when you need it by, grip changes, anything else"></textarea></div>
@@ -479,6 +481,7 @@
 
     const $ = id => document.getElementById(id);
     const strSel = $("f-string");
+    const locSel = $("f-loc");
     const chosen = () => RESTRINGS.find(r => r.id === strSel.value);
     formTouched = false;
     $("sform").addEventListener("input", () => { formTouched = true; });
@@ -506,7 +509,7 @@
 
     strSel.addEventListener("change", drawString);
     $("f-qty").addEventListener("input", drawEstimate);
-    $("f-delivery").addEventListener("change", drawEstimate);
+    $("f-delivery").addEventListener("change", e => { if (locSel) $("f-loc-wrap").hidden = e.target.checked; drawEstimate(); });
     if ($("f-express")) $("f-express").addEventListener("change", drawEstimate);
     $("f-hybrid").addEventListener("change", e => { $("f-cross-wrap").hidden = !e.target.checked; drawEstimate(); });
     drawString();
@@ -521,6 +524,8 @@
     $("sform").addEventListener("submit", e => {
       e.preventDefault();
       if (!strSel.value) { strSel.focus(); strSel.setCustomValidity("Please choose a string"); strSel.reportValidity(); strSel.setCustomValidity(""); return; }
+      const needLoc = locSel && !$("f-delivery").checked;
+      if (needLoc && !locSel.value) { locSel.focus(); locSel.setCustomValidity("Please choose a drop-off location"); locSel.reportValidity(); locSel.setCustomValidity(""); return; }
       const hybrid = $("f-hybrid").checked && $("f-cross").value;
       let main = stringLabel(strSel.value, $("f-own").value.trim());
       if (chosen() && $("f-gauge").value) main += ` ${$("f-gauge").value}`;
@@ -534,6 +539,7 @@
         hybrid ? `• Crosses: ${stringLabel($("f-cross").value)}` : null,
         `• Tension: ${crosses && crosses !== mains ? `${mains} lbs mains / ${crosses} lbs crosses` : `${mains} lbs`}`,
         `• Rackets: ${$("f-qty").value}`,
+        needLoc ? `• Drop-off location: ${locSel.value}` : null,
         $("f-delivery").checked ? `• Delivery: pick-up and drop-off` : null,
         $("f-express") && $("f-express").checked ? `• ${SP.express.name}: yes` : null,
         $("f-notes").value.trim() ? `• Notes: ${$("f-notes").value.trim()}` : null,
